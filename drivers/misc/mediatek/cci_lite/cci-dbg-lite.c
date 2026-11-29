@@ -46,10 +46,12 @@ int cpufreq_set_cci_mode(unsigned int mode)
 		return 0;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_CPUFREQ_SUGOV_EXT)
 	if (user_ctrl_mode)
 		set_eas_dsu_ctrl(0);
 	else
 		set_eas_dsu_ctrl(1);
+#endif
 
 	return 0;
 }
@@ -59,6 +61,7 @@ int set_dsu_ctrl_debug(unsigned int eas_ctrl_mode, bool debug_enable)
 {
 	dsu_ctrl_deubg_enable = debug_enable;
 
+#if IS_ENABLED(CONFIG_MTK_CPUFREQ_SUGOV_EXT)
 	if (dsu_ctrl_deubg_enable)
 		set_eas_dsu_ctrl(eas_ctrl_mode);
 	else {
@@ -67,6 +70,9 @@ int set_dsu_ctrl_debug(unsigned int eas_ctrl_mode, bool debug_enable)
 		else
 			set_eas_dsu_ctrl(1);
 	}
+#else
+	(void)eas_ctrl_mode;
+#endif
 
 	return 0;
 }

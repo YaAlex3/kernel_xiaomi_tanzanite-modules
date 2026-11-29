@@ -608,7 +608,9 @@ static int videogo_controller_fn(void *arg)
 			}
 			if (!set_ct_to_vip && mtk_vgo_ct_to_vip) {
 				mtk_vgo_debug("acq ct_to_vip");
+#if IS_ENABLED(CONFIG_MTK_VIP_ENGINE)
 				enforce_ct_to_vip(1, 3);
+#endif
 				set_ct_to_vip = 1;
 			}
 			mtk_vgo_info("[TRANS] uclamp_min:%d gpu_min:%d ta_vip:%d",
@@ -626,7 +628,9 @@ static int videogo_controller_fn(void *arg)
 			}
 			if (set_ct_to_vip) {
 				mtk_vgo_debug("rel ct_to_vip");
+#if IS_ENABLED(CONFIG_MTK_VIP_ENGINE)
 				enforce_ct_to_vip(0, 3);
+#endif
 				set_ct_to_vip = 0;
 			}
 		}
