@@ -24,6 +24,7 @@ KLEAF_DIST_TARGET=//${DEVICE_MODULES_DIR}:${KLEAF_SUPPORTED_PROJECTS}_${build_sc
 
 KLEAF_OUT=("--output_user_root=${OUT_DIR} --output_base=${OUT_DIR}/bazel/output_user_root/output_base")
 KLEAF_ARGS=("${DEBUG_ARGS} ${SANDBOX_ARGS} \
+	--config=stamp \
 	--experimental_writable_outputs --allow_ddk_unsafe_headers=1 --workaround_btrfs_b292212788 \
 	--//build/bazel_mgk_rules:kernel_version=${KERNEL_VERSION_NUM} \
 	--experimental_optimize_ddk_config_actions \
